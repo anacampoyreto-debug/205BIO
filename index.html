@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página 205 - Energía</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f7fb;margin:0;color:#1f2937}
+header{background:#22577a;color:white;padding:26px;text-align:center}
+main{max-width:1150px;margin:auto;padding:24px}
+.card{background:white;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 4px 14px #0001;border-left:9px solid #57cc99}
+.card.purple{border-left-color:#8b5cf6}.card.red{border-left-color:#ef4444}.card.blue{border-left-color:#3b82f6}
+h2{margin-top:0;color:#17456b}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 12px;font-size:15px}
+textarea{min-height:85px}
+button{background:#2563eb;color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:5px 5px 8px 0}
+.small{font-size:14px;color:#475569}.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+.hidden{display:none;background:#eef6ff;border-radius:12px;padding:12px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.score{font-size:22px;font-weight:800;color:#17456b}
+pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:14px}
+</style>
+<script>
+let score=0,total=0,done={};
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();}
+function show(id){document.getElementById(id).style.display='block'}
+function checkText(id, answers, fb){
+ if(done[id]) return;
+ total++;
+ const val=norm(document.getElementById(id).value);
+ let ok=answers.some(a=>val.includes(norm(a)));
+ const out=document.getElementById(fb);
+ if(ok){score++; out.innerHTML='✅ Correcto'; out.className='hidden ok';}
+ else{out.innerHTML='❌ Revisa y pulsa “mostrar respuesta” si lo necesitas.'; out.className='hidden bad';}
+ out.style.display='block'; done[id]=true; updateScore();
+}
+function checkSelect(id, answer, fb){
+ if(done[id]) return;
+ total++;
+ const val=document.getElementById(id).value;
+ const out=document.getElementById(fb);
+ if(val===answer){score++; out.innerHTML='✅ Correcto'; out.className='hidden ok';}
+ else{out.innerHTML='❌ Revisa.'; out.className='hidden bad';}
+ out.style.display='block'; done[id]=true; updateScore();
+}
+function updateScore(){document.getElementById('score').innerText=score+' / '+total;}
+</script>
+</head>
+<body>
+<header>
+<h1>⚡ Página 205: Los impactos de la explotación de la energía</h1>
+<p>Clasifica, compara, completa y demuestra que lo entiendes.</p>
+</header>
+<main>
+
+<div class="card blue">
+<h2>1️⃣ Mapa general</h2>
+<pre>FUENTES DE ENERGÍA
+
+🟢 RENOVABLES
+→ no se agotan o se recuperan en poco tiempo.
+
+🟣 NO RENOVABLES
+→ se agotan y no se recuperan en periodos cortos.</pre>
+</div>
+
+<div class="card">
+<h2>2️⃣ Esquema semivacío</h2>
+<p>Las fuentes renovables no se __________.</p>
+<input id="q1"><button onclick="checkText('q1',['agotan'],'f1')">COMPROBAR</button><button onclick="show('r1')">MOSTRAR RESPUESTA</button>
+<div id="f1" class="hidden"></div><div id="r1" class="hidden">✅ agotan</div>
+
+<p>Las fuentes no renovables se __________.</p>
+<input id="q2"><button onclick="checkText('q2',['agotan'],'f2')">COMPROBAR</button><button onclick="show('r2')">MOSTRAR RESPUESTA</button>
+<div id="f2" class="hidden"></div><div id="r2" class="hidden">✅ agotan</div>
+</div>
+
+<div class="card purple">
+<h2>3️⃣ Clasifica energías</h2>
+<div class="grid">
+<div>Fotovoltaica<select id="s1"><option>Selecciona...</option><option>Renovable</option><option>No renovable</option></select><button onclick="checkSelect('s1','Renovable','fs1')">COMPROBAR</button><div id="fs1" class="hidden"></div></div>
+<div>Eólica<select id="s2"><option>Selecciona...</option><option>Renovable</option><option>No renovable</option></select><button onclick="checkSelect('s2','Renovable','fs2')">COMPROBAR</button><div id="fs2" class="hidden"></div></div>
+<div>Petróleo<select id="s3"><option>Selecciona...</option><option>Renovable</option><option>No renovable</option></select><button onclick="checkSelect('s3','No renovable','fs3')">COMPROBAR</button><div id="fs3" class="hidden"></div></div>
+<div>Nuclear<select id="s4"><option>Selecciona...</option><option>Renovable</option><option>No renovable</option></select><button onclick="checkSelect('s4','No renovable','fs4')">COMPROBAR</button><div id="fs4" class="hidden"></div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>4️⃣ Relaciona energía y función</h2>
+<p>La energía eólica transforma la energía cinética del __________ en electricidad.</p>
+<input id="q3"><button onclick="checkText('q3',['viento'],'f3')">COMPROBAR</button><button onclick="show('r3')">MOSTRAR</button>
+<div id="f3" class="hidden"></div><div id="r3" class="hidden">✅ viento</div>
+
+<p>La energía hidráulica transforma la energía potencial del __________ en electricidad.</p>
+<input id="q4"><button onclick="checkText('q4',['agua'],'f4')">COMPROBAR</button><button onclick="show('r4')">MOSTRAR</button>
+<div id="f4" class="hidden"></div><div id="r4" class="hidden">✅ agua</div>
+</div>
+
+<div class="card red">
+<h2>5️⃣ Impactos que produce</h2>
+<p>¿Qué impacto puede producir la energía eólica?</p>
+<textarea id="q5"></textarea><button onclick="checkText('q5',['aves','infraestructuras'],'f5')">COMPROBAR</button><button onclick="show('r5')">MOSTRAR RESPUESTA</button>
+<div id="f5" class="hidden"></div><div id="r5" class="hidden">✅ Puede alterar las rutas de las aves y requiere infraestructuras.</div>
+
+<p>¿Qué problema tienen los residuos nucleares?</p>
+<textarea id="q6"></textarea><button onclick="checkText('q6',['peligrosos','almacenar','miles'],'f6')">COMPROBAR</button><button onclick="show('r6')">MOSTRAR RESPUESTA</button>
+<div id="f6" class="hidden"></div><div id="r6" class="hidden">✅ Son peligrosos, difíciles de almacenar y su actividad dura miles de años.</div>
+</div>
+
+<div class="card">
+<h2>6️⃣ Detecta el error</h2>
+<p>“Todas las energías renovables no producen ningún impacto.”</p>
+<textarea id="q7"></textarea><button onclick="checkText('q7',['impacto','infraestructuras','espacio','aves','co2'],'f7')">COMPROBAR</button><button onclick="show('r7')">MOSTRAR CORRECCIÓN</button>
+<div id="f7" class="hidden"></div><div id="r7" class="hidden">❌ Error: las renovables son mejores porque no se agotan, pero también pueden ocupar espacio, necesitar infraestructuras o alterar hábitats.</div>
+</div>
+
+<div class="card blue">
+<h2>7️⃣ Comparación clave</h2>
+<p>Explica la diferencia entre energía renovable y no renovable.</p>
+<textarea id="q8"></textarea><button onclick="checkText('q8',['no se agotan','se agotan','recuperan'],'f8')">COMPROBAR</button><button onclick="show('r8')">MOSTRAR MODELO</button>
+<div id="f8" class="hidden"></div><div id="r8" class="hidden">✅ Las renovables no se agotan o se recuperan en poco tiempo. Las no renovables se agotan y no se recuperan en periodos cortos.</div>
+</div>
+
+<div class="card">
+<h2>8️⃣ Esquema vacío final</h2>
+<textarea placeholder="FUENTES DE ENERGÍA&#10;&#10;Renovables:&#10;-&#10;-&#10;-&#10;&#10;No renovables:&#10;-&#10;-"></textarea>
+<button onclick="show('r9')">MOSTRAR ESQUEMA</button>
+<div id="r9" class="hidden">Renovables: térmica solar, fotovoltaica, biomasa, geotérmica, eólica, hidráulica y mareomotriz. No renovables: combustibles fósiles y nuclear.</div>
+</div>
+
+<div class="card purple">
+<h2>9️⃣ Examen final con puntuación</h2>
+<p>1. Nombra dos fuentes renovables.</p><input id="e1"><button onclick="checkText('e1',['solar','eolica','hidraulica','biomasa','geotermica','mareomotriz','fotovoltaica'],'fe1')">COMPROBAR</button><div id="fe1" class="hidden"></div>
+<p>2. Nombra una fuente no renovable.</p><input id="e2"><button onclick="checkText('e2',['petroleo','carbon','gas','nuclear','combustibles fosiles'],'fe2')">COMPROBAR</button><div id="fe2" class="hidden"></div>
+<p>3. ¿Qué energía aprovecha las mareas?</p><input id="e3"><button onclick="checkText('e3',['mareomotriz'],'fe3')">COMPROBAR</button><div id="fe3" class="hidden"></div>
+<p>4. ¿Por qué los combustibles fósiles tienen impacto global?</p><textarea id="e4"></textarea><button onclick="checkText('e4',['co2','atmosfera','planeta','global'],'fe4')">COMPROBAR</button><div id="fe4" class="hidden"></div>
+<p class="score">Puntuación: <span id="score">0 / 0</span></p>
+</div>
+
+</main>
+</body>
+</html>
